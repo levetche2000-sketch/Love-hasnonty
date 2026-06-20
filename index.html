@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hasonty ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(180deg,#fff0f5,#ffe4ec);
+color:#333;
+}
+
+/* LOGIN */
+#login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+width:85%;
+max-width:350px;
+}
+
+input{
+padding:12px;
+width:80%;
+border-radius:15px;
+border:1px solid #eee;
+text-align:center;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+border:none;
+border-radius:15px;
+background:#ff7aa2;
+color:white;
+cursor:pointer;
+}
+
+/* APP */
+#app{display:none;}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:30px 20px;
+}
+
+.header h1{
+font-size:32px;
+color:#ff4f88;
+margin:0;
+}
+
+.header p{
+color:#777;
+}
+
+/* SECTIONS */
+.section{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* COUNTER */
+#days{
+font-weight:600;
+color:#ff4f88;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:0.3s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* LIGHTBOX */
+#lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+#lightbox img{
+max-width:90%;
+border-radius:15px;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+color:#ff7aa2;
+font-size:14px;
+animation:float 6s linear infinite;
+opacity:0.5;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* MUSIC */
+.music-btn{
+background:#ff7aa2;
+border:none;
+padding:12px 25px;
+border-radius:20px;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.music-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="card">
+<h2>❤️ Hasonty</h2>
+<p style="color:#777;">Enter password</p>
+<input id="pass" placeholder="••••••">
+<br>
+<button onclick="openApp()">Open Love Book</button>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="header">
+<h1>Hasonty ❤️</h1>
+<p id="days"></p>
+</div>
+
+<!-- MUSIC -->
+<div class="section" style="text-align:center;">
+<h3>🎵 Our Song</h3>
+<p style="color:#777;margin-top:-5px;">Play our memory</p>
+
+<audio id="audio" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()" id="btn">▶️ Play</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="section">
+<p>
+💌 This is our soft romantic world built just for you ❤️
+</p>
+</div>
+
+<!-- GALLERY -->
+<div class="section">
+<h3>📸 Memories</h3>
+<div class="gallery">
+<img src="photo1.jpg" onclick="openImg(this.src)">
+<img src="photo2.jpg" onclick="openImg(this.src)">
+<img src="photo3.jpg" onclick="openImg(this.src)">
+<img src="photo4.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- STORY -->
+<div class="section">
+<h3>💖 Our Story</h3>
+<p>
+📍 15/10/2024 — The beginning<br>
+❤️ 11/11/2024 — First “I love you”<br>
+✨ Every day after that became softer and warmer
+</p>
+</div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="this.style.display='none'">
+<img id="img">
+</div>
+
+<script>
+
+/* LOGIN */
+function openApp(){
+if(document.getElementById("pass").value=="11112024"){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+}else{
+alert("Wrong password ❤️");
+}
+}
+
+/* DAYS */
+let start=new Date("2024-10-15");
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerHTML=
+"Together for "+diff+" days 💞";
+
+/* MUSIC */
+function toggleMusic(){
+let audio=document.getElementById("audio");
+let btn=document.getElementById("btn");
+
+if(audio.paused){
+audio.play();
+btn.innerHTML="⏸️ Pause";
+}else{
+audio.pause();
+btn.innerHTML="▶️ Play";
+}
+}
+
+/* LIGHTBOX */
+function openImg(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("img").src=src;
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
